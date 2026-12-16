@@ -897,6 +897,20 @@ button, input, textarea, select {
   color: #18744c;
 }
 
+.agent-enquiry-btn {
+  width: 100%;
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.agent-enquiry-btn:hover {
+  border-color: var(--gold);
+  color: #b38a35;
+}
+
 /* FOOTER */
 
 .footer {
@@ -961,6 +975,215 @@ button, input, textarea, select {
 .whatsapp-float:hover {
   background: #116b43;
   transform: translateY(-3px);
+}
+
+/* WEBSITE AI ASSISTANT */
+
+.agent-widget {
+  position: fixed;
+  right: 22px;
+  bottom: 82px;
+  z-index: 910;
+}
+
+.agent-launcher {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(214,173,85,.7);
+  border-radius: 24px;
+  background: var(--navy);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(8,22,41,.24);
+}
+
+.agent-launcher-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #42c98b;
+  box-shadow: 0 0 0 4px rgba(66,201,139,.12);
+}
+
+.agent-panel {
+  position: absolute;
+  right: 0;
+  bottom: 54px;
+  width: min(380px, calc(100vw - 24px));
+  height: min(560px, calc(100vh - 120px));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 24px 60px rgba(8,22,41,.28);
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto;
+}
+
+.agent-panel[hidden],
+.agent-settings-panel[hidden] {
+  display: none;
+}
+
+.agent-header {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: start;
+  gap: 5px;
+  padding: 16px;
+  background: var(--navy);
+  color: white;
+}
+
+.agent-header h2 {
+  margin-top: 2px;
+  font-size: 16px;
+  color: white;
+}
+
+.agent-status {
+  color: #42c98b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.agent-settings,
+.agent-close {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.agent-messages {
+  overflow-y: auto;
+  padding: 16px;
+  background: #f7f9fc;
+}
+
+.agent-message {
+  width: fit-content;
+  max-width: 88%;
+  margin-bottom: 10px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.agent-message-assistant {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 3px;
+}
+
+.agent-message-user {
+  margin-left: auto;
+  background: var(--navy);
+  color: white;
+  border-bottom-right-radius: 3px;
+}
+
+.agent-message-pending {
+  color: var(--muted);
+}
+
+.agent-settings-panel {
+  position: absolute;
+  inset: 70px 0 68px;
+  z-index: 2;
+  overflow-y: auto;
+  padding: 18px;
+  background: white;
+  border-top: 1px solid var(--border);
+}
+
+.agent-settings-panel label {
+  display: block;
+  margin: 8px 0 5px;
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.agent-settings-panel input {
+  width: 100%;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.agent-save-settings {
+  width: 100%;
+  height: 42px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.agent-key-note {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.agent-compose {
+  display: grid;
+  grid-template-columns: 1fr 42px;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--border);
+  background: white;
+}
+
+.agent-compose textarea {
+  min-height: 42px;
+  max-height: 100px;
+  resize: none;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+}
+
+.agent-compose button {
+  border: 0;
+  border-radius: 6px;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* RESPONSIVE */
@@ -1063,6 +1286,19 @@ button, input, textarea, select {
   .whatsapp-float {
     right: 12px;
     bottom: 12px;
+  }
+
+  .agent-widget {
+    right: 12px;
+    bottom: 72px;
+  }
+
+  .agent-launcher {
+    min-height: 42px;
+  }
+
+  .agent-panel {
+    right: -1px;
   }
 
 }

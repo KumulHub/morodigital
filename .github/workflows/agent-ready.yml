@@ -1,0 +1,35 @@
+name: Agent readiness
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/agents/**"
+      - ".github/copilot-instructions.md"
+      - "index.html"
+      - "style.css"
+      - "script.js"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate required agent files
+        shell: bash
+        run: |
+          test -s .github/copilot-instructions.md
+          test -s .github/agents/moro-digital.agent.md
+          test -s index.html
+          test -s style.css
+          test -s script.js
+
+          grep -q "name: moro-digital" .github/agents/moro-digital.agent.md
+          grep -q "WEBSITE AI ASSISTANT" style.css
+          grep -q "agentWidget" script.js
