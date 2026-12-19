@@ -185,6 +185,55 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Public WordPress newsroom feed (read-only; no credentials in the browser)
+  const newsroomFeed = document.getElementById("newsroomFeed");
+  if (newsroomFeed) {
+    const newsroomApi = "https://public-api.wordpress.com/rest/v1.1/sites/kumulbusinesshubpng.wordpress.com/posts/?number=3&status=publish";
+    fetch(newsroomApi, { headers: { "Accept": "application/json" } })
+      .then(response => {
+        if (!response.ok) throw new Error("Newsroom feed unavailable");
+        return response.json();
+      })
+      .then(data => {
+        const posts = Array.isArray(data.posts) ? data.posts : [];
+        newsroomFeed.replaceChildren();
+        if (!posts.length) {
+          const empty = document.createElement("p");
+          empty.className = "newsroom-status";
+          empty.textContent = "No published stories are available yet. Visit the newsroom for updates.";
+          newsroomFeed.appendChild(empty);
+          return;
+        }
+        posts.forEach(post => {
+          const card = document.createElement("article");
+          card.className = "newsroom-card";
+          const date = document.createElement("time");
+          date.className = "newsroom-date";
+          date.textContent = post.date ? new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "";
+          const heading = document.createElement("h3");
+          heading.textContent = post.title || "News update";
+          const excerpt = document.createElement("p");
+          const parsedExcerpt = new DOMParser().parseFromString(post.excerpt || "", "text/html");
+          excerpt.textContent = (parsedExcerpt.body.textContent || "Read the full story.").trim();
+          const link = document.createElement("a");
+          link.href = post.URL || "https://kumulbusinesshubpng.wordpress.com/news-updates/";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Read story ↗";
+          card.append(date, heading, excerpt, link);
+          newsroomFeed.appendChild(card);
+        });
+      })
+      .catch(error => {
+        console.warn("Moro Digital newsroom feed:", error);
+        newsroomFeed.replaceChildren();
+        const message = document.createElement("p");
+        message.className = "newsroom-status";
+        message.textContent = "The live feed is temporarily unavailable. You can still visit the WordPress newsroom.";
+        newsroomFeed.appendChild(message);
+      });
+  }
+
   // Contact form: prepare an email
   const contactForm = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");
