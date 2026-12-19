@@ -4,429 +4,510 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#081629">
+  <meta name="theme-color" content="#102a43">
 
-  <meta name="description" content="Moro Digital is an independent Papua New Guinea technology and digital solutions business providing IT support, computer maintenance, networking, cybersecurity, data management, AI and technology consultancy.">
-  <meta name="keywords" content="Moro Digital, Papua New Guinea, IT support, computer maintenance, networking, cybersecurity, data management, AI, cloud technology">
-  <meta name="author" content="Sakias Moro">
+  <title>Moro Digital | Digital Consultancy & Technology</title>
 
-  <meta property="og:title" content="Moro Digital | Technology, Data & Innovation">
-  <meta property="og:description" content="Empowering Papua New Guinea through technology, data management, IT solutions and digital innovation.">
-  <meta property="og:type" content="website">
+  <meta name="description" content="Moro Digital provides digital consultancy, SME support, technology solutions, data management and innovative digital services in Papua New Guinea.">
 
-  <title>Moro Digital | Technology, Data & Innovation</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-  <link rel="icon" href="logo.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #172b40;
+      line-height: 1.6;
+    }
 
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js?v=20261219-2" defer></script>
+    header {
+      background: #102a43;
+      color: white;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+      color: #e2bd70;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #102a43, #1d496b);
+      color: white;
+      padding: 100px 8%;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 55px);
+      margin-bottom: 20px;
+    }
+
+    .hero span {
+      color: #e2bd70;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 17px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #d6ad55;
+      color: #102a43;
+      padding: 13px 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 25px;
+    }
+
+    section {
+      padding: 65px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      color: #102a43;
+      font-size: 30px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .service {
+      background: white;
+      padding: 28px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.06);
+    }
+
+    .service h3 {
+      color: #174568;
+      margin-bottom: 12px;
+    }
+
+    .about {
+      background: white;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .contact {
+      background: #e9f0f6;
+      text-align: center;
+    }
+
+    footer {
+      background: #102a43;
+      color: white;
+      text-align: center;
+      padding: 25px;
+    }
+
+    /* AI CHATBOT */
+
+    .chat-button {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 1000;
+      border: none;
+      border-radius: 50px;
+      padding: 16px 22px;
+      background: #d6ad55;
+      color: #102a43;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px #0003;
+    }
+
+    .chat-window {
+      display: none;
+      position: fixed;
+      right: 20px;
+      bottom: 85px;
+      width: min(360px, calc(100vw - 30px));
+      height: 480px;
+      max-height: 70vh;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 5px 30px #0003;
+      z-index: 999;
+      overflow: hidden;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      background: #102a43;
+      color: white;
+      padding: 17px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-header button {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px;
+      background: #f5f7fa;
+    }
+
+    .message {
+      padding: 11px 13px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      max-width: 90%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+
+    .bot {
+      background: white;
+      color: #172b40;
+    }
+
+    .user {
+      background: #174568;
+      color: white;
+      margin-left: auto;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 12px;
+      border-top: 1px solid #ddd;
+      gap: 8px;
+    }
+
+    .chat-input input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      outline: none;
+    }
+
+    .chat-input button {
+      background: #102a43;
+      color: white;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .chat-input button:disabled {
+      opacity: .5;
+      cursor: wait;
+    }
+
+    @media(max-width:600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        text-align: center;
+      }
+
+      nav a {
+        margin: 5px;
+        display: inline-block;
+      }
+
+      .hero {
+        padding: 75px 6%;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header class="header">
-  <div class="container nav-wrap">
-    <a class="brand" href="#home" aria-label="Moro Digital home">
-      <img src="logo.png" alt="Moro Digital logo" class="brand-logo">
-      <span class="brand-name">MORO DIGITAL</span>
-    </a>
+<header>
+  <div class="logo">MORO DIGITAL</div>
 
-    <button class="menu-toggle" id="menuToggle" type="button"
-      aria-label="Open navigation" aria-expanded="false"
-      aria-controls="navigation">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="navigation" id="navigation">
-      <a href="#home">Home</a>
-      <a href="#solutions">Solutions</a>
-      <a href="#services">Services</a>
-      <a href="#data">Data & AI</a>
-      <a href="#newsroom">Newsroom</a>
-      <a href="#about">About</a>
-      <a href="#contact" class="nav-button">Get in touch ↗</a>
-    </nav>
-  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <main>
-
 <section class="hero" id="home">
-  <div class="hero-glow"></div>
+  <h1>Technology. <span>Data.</span> Innovation.</h1>
 
-  <div class="container hero-layout">
-    <div class="hero-content">
-      <div class="eyebrow">
-        <span class="live-dot"></span>
-        TECHNOLOGY • DATA • INNOVATION
-      </div>
+  <p>
+    Empowering businesses and communities through digital
+    technology, innovative solutions and intelligent services.
+  </p>
 
-      <h1>
-        Practical technology.
-        <span>Intelligent digital solutions.</span>
-      </h1>
+  <a href="#services" class="btn">Explore Our Services</a>
+</section>
 
-      <p class="hero-description">
-        Empowering businesses and organisations in Papua New Guinea
-        through IT services, data management, networking,
-        cybersecurity and emerging digital technologies.
+<section class="about" id="about">
+  <div class="section-title">
+    <h2>About Moro Digital</h2>
+  </div>
+
+  <p>
+    Moro Digital is an online digital consultancy focused on
+    helping individuals, businesses and organisations access
+    practical technology solutions.
+
+    Our mission is to promote digital transformation,
+    innovation, information access and business development
+    in Papua New Guinea and beyond.
+  </p>
+</section>
+
+<section id="services">
+  <div class="section-title">
+    <h2>Our Services</h2>
+    <p>Practical digital solutions for a changing world.</p>
+  </div>
+
+  <div class="services">
+
+    <div class="service">
+      <h3>Digital Consultancy</h3>
+      <p>
+        Digital strategy, online marketing, automated marketing
+        analysis and technology guidance.
       </p>
-
-      <div class="hero-actions">
-        <a href="#services" class="btn btn-gold">Explore our services ↗</a>
-        <a href="#contact" class="btn btn-outline">Request IT support</a>
-      </div>
-
-      <div class="hero-caption">
-        <span class="caption-line"></span>
-        CONNECT • INNOVATE • GROW
-      </div>
     </div>
 
-    <div class="hero-graphic" aria-label="Moro Digital technology graphic">
-      <div class="graphic-circle circle-one"></div>
-      <div class="graphic-circle circle-two"></div>
-      <div class="graphic-circle circle-three"></div>
-
-      <div class="graphic-core">
-        <span>M<span class="gold">.</span></span>
-        <small>DIGITAL<br>INTELLIGENCE</small>
-      </div>
-
-      <div class="graphic-node node-one"><span>01</span> DATA</div>
-      <div class="graphic-node node-two"><span>02</span> NETWORKS</div>
-      <div class="graphic-node node-three"><span>03</span> INNOVATION</div>
+    <div class="service">
+      <h3>SME Support</h3>
+      <p>
+        Business support, digital assistance, online business
+        guidance and administrative support.
+      </p>
     </div>
+
+    <div class="service">
+      <h3>Data Management</h3>
+      <p>
+        Data entry, digital records, information organisation
+        and data management assistance.
+      </p>
+    </div>
+
+    <div class="service">
+      <h3>IT Solutions</h3>
+      <p>
+        Computer maintenance, IT support, networking and
+        basic cybersecurity assistance.
+      </p>
+    </div>
+
+    <div class="service">
+      <h3>AI Automation</h3>
+      <p>
+        AI assistants, intelligent automation and digital
+        workflow solutions for businesses.
+      </p>
+    </div>
+
+    <div class="service">
+      <h3>Technology Sourcing</h3>
+      <p>
+        Technology research, electronics sourcing and
+        digital infrastructure guidance.
+      </p>
+    </div>
+
   </div>
 </section>
 
-<section class="intro-strip">
-  <div class="container intro-inner">
-    <span>TECHNOLOGY</span>
-    <span>DATA MANAGEMENT</span>
-    <span>IT INFRASTRUCTURE</span>
-    <span>DIGITAL INNOVATION</span>
+<section class="contact" id="contact">
+  <div class="section-title">
+    <h2>Connect With Moro Digital</h2>
   </div>
+
+  <p>Have a project or need digital assistance?</p>
+
+  <p>
+    Email:
+    <a href="mailto:laiamsakiasmoro@gmail.com">
+      laiamsakiasmoro@gmail.com
+    </a>
+  </p>
+
+  <p>Phone: +675 7833 6234</p>
 </section>
-
-<section class="section newsroom-section" id="newsroom">
-  <div class="container">
-    <div class="section-heading">
-      <div class="section-label">KUMUL BUSINESS HUB PNG</div>
-      <h2>Latest from the newsroom.</h2>
-      <p>News and updates published on our official WordPress newsroom.</p>
-    </div>
-    <div class="newsroom-grid" id="newsroomFeed" aria-live="polite">
-      <p class="newsroom-status">Loading the latest newsroom stories…</p>
-    </div>
-    <div class="newsroom-action">
-      <a class="btn btn-outline" href="https://kumulbusinesshubpng.wordpress.com/news-updates/" target="_blank" rel="noopener noreferrer">Visit the full newsroom ↗</a>
-    </div>
-  </div>
-</section>
-
-<section class="section solutions" id="solutions">
-  <div class="container">
-    <div class="section-heading">
-      <div class="section-label">WHAT WE DO</div>
-      <h2>Technology solutions for a connected future.</h2>
-      <p>We focus on practical digital capabilities that help businesses and organisations operate more effectively.</p>
-    </div>
-
-    <div class="solution-grid">
-      <article class="solution-card">
-        <div class="card-top"><div class="card-symbol">⌘</div><span>01</span></div>
-        <h3>Technology Support</h3>
-        <p>Computer maintenance, troubleshooting, hardware support and reliable IT assistance.</p>
-      </article>
-
-      <article class="solution-card featured">
-        <div class="card-top"><div class="card-symbol">▦</div><span>02</span></div>
-        <h3>Data Management</h3>
-        <p>Organising, processing, managing and transforming raw information into useful business data.</p>
-      </article>
-
-      <article class="solution-card">
-        <div class="card-top"><div class="card-symbol">◎</div><span>03</span></div>
-        <h3>Digital Innovation</h3>
-        <p>Exploring intelligent technologies, automation and emerging digital opportunities.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section services-section" id="services">
-  <div class="container">
-    <div class="section-heading">
-      <div class="section-label">OUR CAPABILITIES</div>
-      <h2>Integrated IT and digital services.</h2>
-      <p>Practical technology services designed to support business operations and digital development.</p>
-    </div>
-
-    <div class="service-grid">
-      <article class="service-card">
-        <div class="service-index">01</div><div class="service-icon">⌘</div>
-        <h3>IT Support & Maintenance</h3>
-        <p>Computer troubleshooting, hardware maintenance, software installation, upgrades and technical support.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-index">02</div><div class="service-icon">⌁</div>
-        <h3>Networking Solutions</h3>
-        <p>Network installation assistance, Wi-Fi configuration, connectivity troubleshooting and network maintenance.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-index">03</div><div class="service-icon">▤</div>
-        <h3>Data Management</h3>
-        <p>Data collection, data entry, validation, organisation, processing and digital record management.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-index">04</div><div class="service-icon">◇</div>
-        <h3>Cybersecurity</h3>
-        <p>Basic security assessments, endpoint protection, account security, backup planning and security awareness.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-index">05</div><div class="service-icon">✳</div>
-        <h3>AI & Automation</h3>
-        <p>Exploring AI assistants, intelligent agents, workflow automation and business productivity solutions.</p>
-      </article>
-
-      <article class="service-card">
-        <div class="service-index">06</div><div class="service-icon">▧</div>
-        <h3>Cloud Infrastructure Support</h3>
-        <p>Cloud readiness, storage management, backup planning, infrastructure consultancy and technical support.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section data-feature" id="data">
-  <div class="container feature-layout">
-    <div class="feature-copy">
-      <div class="section-label">DATA & INTELLIGENCE</div>
-      <h2>Transforming raw data into meaningful information.</h2>
-      <p>Data is an important resource for modern organisations. Moro Digital aims to help businesses organise information, improve data accessibility and explore intelligent digital technologies.</p>
-
-      <ul class="data-list">
-        <li>Structured data collection</li>
-        <li>Data validation and processing</li>
-        <li>Digital records management</li>
-        <li>Reporting and information systems</li>
-        <li>AI-assisted business workflows</li>
-      </ul>
-    </div>
-
-    <div class="data-panel">
-      <div class="panel-heading">
-        <div><small>INFORMATION SYSTEMS</small><h3>Our Data Workflow</h3></div>
-        <span class="panel-dot"></span>
-      </div>
-
-      <div class="workflow-step"><span>01</span><div><strong>Raw Data Collection</strong><small>Gathering information</small></div></div>
-      <div class="workflow-step"><span>02</span><div><strong>Validation & Processing</strong><small>Checking and organising data</small></div></div>
-      <div class="workflow-step"><span>03</span><div><strong>Structured Information</strong><small>Creating organised records</small></div></div>
-      <div class="workflow-step final-step"><span>04</span><div><strong>Insights & Reporting</strong><small>Supporting better decisions</small></div></div>
-
-      <div class="panel-footer">DATA • STRUCTURE • INTELLIGENCE</div>
-    </div>
-  </div>
-</section>
-
-<section class="section trust-section">
-  <div class="container trust-layout">
-    <div class="trust-copy">
-      <div class="section-label">RESPONSIBLE TECHNOLOGY</div>
-      <h2>Building trust through responsible digital practices.</h2>
-      <p>Technology must be reliable, secure and responsibly managed. We aim to promote good digital practices that help organisations protect information and improve operations.</p>
-    </div>
-
-    <div class="trust-grid">
-      <div><strong>01</strong><h3>Security Awareness</h3><p>Promoting safer technology use and account protection.</p></div>
-      <div><strong>02</strong><h3>Data Responsibility</h3><p>Encouraging appropriate handling of business information.</p></div>
-      <div><strong>03</strong><h3>Reliable Systems</h3><p>Supporting maintenance, backups and system continuity.</p></div>
-      <div><strong>04</strong><h3>Digital Readiness</h3><p>Exploring suitable technologies for future development.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="section infrastructure-section">
-  <div class="container infrastructure-layout">
-    <div class="infrastructure-copy">
-      <div class="section-label">FUTURE TECHNOLOGY</div>
-      <h2>Supporting Papua New Guinea's digital development.</h2>
-      <p>We are interested in the development of modern digital infrastructure, cloud technologies, data systems, artificial intelligence and secure connectivity.</p>
-      <p>Our direction is to build technical knowledge and capabilities that can support businesses and contribute to the broader digital economy of Papua New Guinea.</p>
-    </div>
-
-    <div class="notice">
-      <span>OUR DIRECTION</span>
-      <h3>Connect. Innovate. Grow.</h3>
-      <p>Independent technology development, responsible innovation and practical digital solutions.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section about-section" id="about">
-  <div class="container about-layout">
-    <div class="about-mark">
-      <div class="about-monogram">M.</div>
-      <h3>MORO DIGITAL</h3>
-      <p>TECHNOLOGY • DATA • INNOVATION</p>
-    </div>
-
-    <div class="about-content">
-      <div class="section-label">ABOUT MORO DIGITAL</div>
-      <h2>Building digital capabilities for Papua New Guinea.</h2>
-      <p>Moro Digital is an independent technology and digital solutions business focused on IT services, data management, networking, cybersecurity and emerging technologies.</p>
-      <p>Our vision is to contribute to Papua New Guinea's digital development by helping businesses and organisations understand, adopt and benefit from technology.</p>
-      <p>We believe technology should be practical, accessible and valuable to the communities and organisations it serves.</p>
-
-      <div class="founder">
-        <strong>Sakias Moro</strong>
-        <span>Founder | Moro Digital</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section contact-section" id="contact">
-  <div class="container contact-layout">
-    <div class="contact-info">
-      <div class="section-label">LET'S CONNECT</div>
-      <h2>Let's discuss your technology needs.</h2>
-      <p>Whether you require IT assistance, data management support or technology consultancy, contact Moro Digital.</p>
-
-      <div class="contact-detail">
-        <span>PHONE / WHATSAPP</span>
-        <a href="https://wa.me/67578336234">+675 78336234</a>
-      </div>
-
-      <div class="contact-detail">
-        <span>EMAIL</span>
-        <a href="mailto:laiamsakiasmoro@gmail.com">laiamsakiasmoro@gmail.com</a>
-      </div>
-
-      <div class="contact-detail">
-        <span>LOCATION</span>
-        <strong>Port Moresby, Papua New Guinea</strong>
-      </div>
-    </div>
-
-    <form class="contact-form" id="contactForm">
-      <h3>Send an enquiry</h3>
-
-      <label for="name">Your name</label>
-      <input type="text" id="name" name="name" placeholder="Enter your name" maxlength="100" required>
-
-      <label for="email">Email address</label>
-      <input type="email" id="email" name="email" placeholder="Enter your email" maxlength="150" required>
-
-      <label for="service">Service required</label>
-      <select id="service" name="service" required>
-        <option value="">Select a service</option>
-        <option value="IT Support & Maintenance">IT Support & Maintenance</option>
-        <option value="Networking Solutions">Networking Solutions</option>
-        <option value="Data Management">Data Management</option>
-        <option value="Cybersecurity">Cybersecurity</option>
-        <option value="AI & Automation">AI & Automation</option>
-        <option value="Cloud Infrastructure">Cloud Infrastructure</option>
-        <option value="Technology Consultancy">Technology Consultancy</option>
-        <option value="Other Enquiry">Other Enquiry</option>
-      </select>
-
-      <label for="message">Your message</label>
-      <textarea id="message" name="message" placeholder="Tell us about your requirements..." maxlength="2000" required></textarea>
-
-      <button type="submit" class="btn btn-gold submit-btn">Prepare enquiry ↗</button>
-
-      <button type="button" class="btn agent-enquiry-btn" id="agentEnquiry">
-        Ask AI to help draft it
-      </button>
-
-      <p class="form-note">This form opens your email application. Your enquiry is not stored on this website.</p>
-      <p class="form-status" id="formStatus" aria-live="polite"></p>
-    </form>
-  </div>
-</section>
-
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <h3>MORO DIGITAL</h3>
-        <p>Technology • Data • Innovation. Empowering PNG through digital technology, data management, IT solutions and innovative infrastructure.</p>
-      </div>
-      <a href="#home" class="back-top">Back to top ↑</a>
-    </div>
-
-    <div class="footer-bottom">
-      © <span id="currentYear"></span>
-      <strong>Moro Digital</strong>. All rights reserved.
-      <br>
-      CONNECT • INNOVATE • GROW
-      <br>
-      Founded by Sakias Moro
-    </div>
-  </div>
+<footer>
+  <p>MORO DIGITAL | Digital Consultancy & Media Services</p>
+  <p>Technology • Data • Innovation</p>
+  <p>© <span id="year"></span> Moro Digital. All rights reserved.</p>
 </footer>
 
-<a class="whatsapp-float"
-   href="https://wa.me/67578336234"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Contact Moro Digital on WhatsApp">
-  WhatsApp ↗
-</a>
+<!-- AI CHATBOT -->
 
-<aside class="agent-widget" id="agentWidget" aria-label="Moro Digital AI assistant">
-  <button class="agent-launcher"
-          id="agentLauncher"
-          type="button"
-          aria-expanded="false"
-          aria-controls="agentPanel">
-    <span class="agent-launcher-dot"></span>
-    Ask AI
-  </button>
+<button class="chat-button" id="chatToggle">
+  Chat with AI
+</button>
 
-  <section class="agent-panel" id="agentPanel" hidden>
-    <header class="agent-header">
-      <div>
-        <span class="agent-status">ONLINE</span>
-        <h2>Moro Digital Assistant</h2>
-      </div>
+<div class="chat-window" id="chatWindow">
 
-      <button class="agent-close"
-              id="agentClose"
-              type="button"
-              aria-label="Close AI assistant">×</button>
-    </header>
-
-    <div class="agent-messages" id="agentMessages" aria-live="polite">
-      <div class="agent-message agent-message-assistant">
-        Hello. I can help you choose a service or prepare a technology enquiry.
-        What are you trying to solve?
-      </div>
+  <div class="chat-header">
+    <div>
+      <strong>Moro Digital AI</strong>
+      <div style="font-size:12px">Digital Assistant</div>
     </div>
 
-    <form class="agent-compose" id="agentForm">
-      <label class="sr-only" for="agentInput">Message the Moro Digital assistant</label>
-      <textarea id="agentInput"
-                rows="2"
-                maxlength="1000"
-                placeholder="Ask about IT support, data, AI..."
-                required></textarea>
-      <button type="submit" aria-label="Send message">↗</button>
-    </form>
-  </section>
-</aside>
+    <button id="chatClose" aria-label="Close chat">×</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages">
+    <div class="message bot">
+      Welcome to Moro Digital! How can I assist you today?
+    </div>
+  </div>
+
+  <form class="chat-input" id="chatForm">
+    <input
+      id="chatInput"
+      type="text"
+      placeholder="Type your message..."
+      maxlength="4000"
+      autocomplete="off"
+      required
+    >
+
+    <button id="sendButton" type="submit">Send</button>
+  </form>
+
+</div>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+  const API_URL =
+    "https://morodigital-api.laiamsakiasmoro.workers.dev/chat";
+
+  const chatToggle = document.getElementById("chatToggle");
+  const chatClose = document.getElementById("chatClose");
+  const chatWindow = document.getElementById("chatWindow");
+  const chatForm = document.getElementById("chatForm");
+  const chatInput = document.getElementById("chatInput");
+  const chatMessages = document.getElementById("chatMessages");
+  const sendButton = document.getElementById("sendButton");
+
+  chatToggle.addEventListener("click", () => {
+    chatWindow.style.display = "flex";
+    chatInput.focus();
+  });
+
+  chatClose.addEventListener("click", () => {
+    chatWindow.style.display = "none";
+  });
+
+  function addMessage(message, type) {
+    const element = document.createElement("div");
+    element.className = "message " + type;
+    element.textContent = message;
+    chatMessages.appendChild(element);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    return element;
+  }
+
+  chatForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const message = chatInput.value.trim();
+
+    if (!message || sendButton.disabled) return;
+
+    addMessage(message, "user");
+    chatInput.value = "";
+    sendButton.disabled = true;
+
+    const loading = addMessage("Thinking...", "bot");
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: message
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.details || result.error ||
+          "AI service request failed.");
+      }
+
+      if (!result.reply) {
+        throw new Error("The AI returned an empty response.");
+      }
+
+      loading.textContent = result.reply;
+
+    } catch (error) {
+      loading.textContent =
+        "Sorry, I could not connect to the AI service. " +
+        error.message;
+
+    } finally {
+      sendButton.disabled = false;
+      chatInput.focus();
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  });
+</script>
 
 </body>
 </html>
