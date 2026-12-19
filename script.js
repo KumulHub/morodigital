@@ -1,261 +1,212 @@
-"use strict";
 
-document.addEventListener("DOMContentLoaded", function () {
+/* =====================================================
+   MORO DIGITAL — WEBSITE JAVASCRIPT
+   AI Assistant connected securely to Cloudflare Worker
+   ===================================================== */
 
+document.addEventListener("DOMContentLoaded", () => {
+
+  // CLOUDFLARE AI BACKEND
+  const API_URL =
+    "https://morodigital-api.laiamsakiasmoro.workers.dev/chat";
+
+  // WEBSITE NAVIGATION
   const menuToggle = document.getElementById("menuToggle");
   const navigation = document.getElementById("navigation");
+
+  if (menuToggle && navigation) {
+    menuToggle.addEventListener("click", () => {
+      navigation.classList.toggle("active");
+    });
+  }
+
+  if (navigation) {
+    navigation.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navigation.classList.remove("active");
+      });
+    });
+  }
+
+  // CURRENT YEAR
   const currentYear = document.getElementById("currentYear");
-  const contactForm = document.getElementById("contactForm");
-  const formStatus = document.getElementById("formStatus");
 
   if (currentYear) {
     currentYear.textContent = new Date().getFullYear();
   }
 
-  function closeMenu() {
-    if (!menuToggle || !navigation) return;
-
-    navigation.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation");
-  }
-
-  if (menuToggle && navigation) {
-    menuToggle.addEventListener("click", function () {
-      const isOpen = navigation.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-      );
-    });
-
-    navigation.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", closeMenu);
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") closeMenu();
-    });
-
-    document.addEventListener("click", function (event) {
-      if (
-        navigation.classList.contains("open") &&
-        !navigation.contains(event.target) &&
-        !menuToggle.contains(event.target)
-      ) {
-        closeMenu();
-      }
-    });
-  }
-
-  // WEBSITE AI ASSISTANT
-
-  const agentWidget = document.getElementById("agentWidget");
+  // AI ASSISTANT ELEMENTS
   const agentLauncher = document.getElementById("agentLauncher");
   const agentPanel = document.getElementById("agentPanel");
   const agentClose = document.getElementById("agentClose");
-  const agentSettings = document.getElementById("agentSettings");
-  const agentSettingsPanel = document.getElementById("agentSettingsPanel");
-  const agentMessages = document.getElementById("agentMessages");
   const agentForm = document.getElementById("agentForm");
   const agentInput = document.getElementById("agentInput");
-  const agentEndpoint = document.getElementById("agentEndpoint");
-  const agentModel = document.getElementById("agentModel");
-  const agentApiKey = document.getElementById("agentApiKey");
+  const agentMessages = document.getElementById("agentMessages");
 
-  if (agentWidget && agentLauncher && agentPanel) {
+  // REMOVE OLD API KEY SETTINGS
+  const oldSettings = document.getElementById("agentSettings");
+  const oldSettingsPanel = document.getElementById("agentSettingsPanel");
 
-    const conversation = [
-      {
-        role: "system",
-        content:
-          "You are the Moro Digital website assistant for a Papua New Guinea technology company. " +
-          "Help visitors understand IT support, networking, data management, cybersecurity, AI, " +
-          "cloud infrastructure, and technology consultancy. Be concise, practical, and never " +
-          "invent prices or availability. Recommend the website contact form or WhatsApp for " +
-          "human follow-up."
-      }
-    ];
+  if (oldSettings) oldSettings.style.display = "none";
+  if (oldSettingsPanel) oldSettingsPanel.style.display = "none";
 
-    const savedEndpoint = sessionStorage.getItem("moroAgentEndpoint");
-    const savedModel = sessionStorage.getItem("moroAgentModel");
-    const savedApiKey = sessionStorage.getItem("moroAgentApiKey");
+  // OPEN ASSISTANT
+  if (agentLauncher && agentPanel) {
+    agentLauncher.addEventListener("click", () => {
+      agentPanel.classList.add("active");
+      agentPanel.style.display = "block";
 
-    if (savedEndpoint) agentEndpoint.value = savedEndpoint;
-    if (savedModel) agentModel.value = savedModel;
-    if (savedApiKey) agentApiKey.value = savedApiKey;
+      if (agentInput) agentInput.focus();
 
-    function appendMessage(role, text) {
-      const message = document.createElement("div");
-      message.className =
-        "agent-message agent-message-" +
-        (role === "assistant" ? "assistant" : "user");
-      message.textContent = text;
-      agentMessages.appendChild(message);
-      agentMessages.scrollTop = agentMessages.scrollHeight;
-    }
-
-    function openAgent(prompt) {
-      agentPanel.hidden = false;
-      agentLauncher.setAttribute("aria-expanded", "true");
-      if (prompt) {
-        agentInput.value = prompt;
-        agentInput.focus();
-      }
-    }
-
-    function closeAgent() {
-      agentPanel.hidden = true;
-      agentLauncher.setAttribute("aria-expanded", "false");
-      agentLauncher.focus();
-    }
-
-    agentLauncher.addEventListener("click", function () {
-      if (agentPanel.hidden) openAgent();
-      else closeAgent();
-    });
-
-    agentClose.addEventListener("click", closeAgent);
-
-    agentSettings.addEventListener("click", function () {
-      agentSettingsPanel.hidden = !agentSettingsPanel.hidden;
-      if (!agentSettingsPanel.hidden) agentApiKey.focus();
-    });
-
-    agentSettingsPanel.addEventListener("submit", function (event) {
-      event.preventDefault();
-      sessionStorage.setItem("moroAgentEndpoint", agentEndpoint.value.trim());
-      sessionStorage.setItem("moroAgentModel", agentModel.value.trim());
-      sessionStorage.setItem("moroAgentApiKey", agentApiKey.value.trim());
-      agentSettingsPanel.hidden = true;
-      appendMessage("assistant", "AI settings saved for this browser tab.");
-    });
-
-    const agentEnquiry = document.getElementById("agentEnquiry");
-    if (agentEnquiry) {
-      agentEnquiry.addEventListener("click", function () {
-        openAgent(
-          "Please help me describe my technology requirement so I can complete the enquiry form."
+      if (agentMessages && agentMessages.children.length === 0) {
+        addMessage(
+          "Hello! Welcome to Moro Digital. I am your AI assistant. How can I help you today?",
+          "assistant"
         );
+      }
+    });
+  }
+
+  // CLOSE ASSISTANT
+  if (agentClose && agentPanel) {
+    agentClose.addEventListener("click", () => {
+      agentPanel.classList.remove("active");
+      agentPanel.style.display = "";
+    });
+  }
+
+  // CONVERSATION HISTORY
+  const conversation = [];
+
+  function addMessage(message, role) {
+    if (!agentMessages) return;
+
+    const messageElement = document.createElement("div");
+    messageElement.className = `message ${role}`;
+
+    const textElement = document.createElement("div");
+    textElement.textContent = message;
+
+    messageElement.appendChild(textElement);
+    agentMessages.appendChild(messageElement);
+
+    agentMessages.scrollTop = agentMessages.scrollHeight;
+
+    return messageElement;
+  }
+
+  // SEND MESSAGE TO CLOUDFLARE
+  async function sendMessage(message) {
+
+    conversation.push({
+      role: "user",
+      content: message
+    });
+
+    const loadingMessage = addMessage(
+      "Thinking...",
+      "assistant"
+    );
+
+    try {
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          messages: conversation.slice(-12)
+        })
       });
-    }
 
-    agentForm.addEventListener("submit", async function (event) {
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || `Server error: ${response.status}`
+        );
+      }
+
+      if (!data.reply) {
+        throw new Error("The AI server returned no reply.");
+      }
+
+      conversation.push({
+        role: "assistant",
+        content: data.reply
+      });
+
+      if (loadingMessage) {
+        loadingMessage.querySelector("div").textContent = data.reply;
+      }
+
+    } catch (error) {
+      console.error("Moro Digital AI Error:", error);
+
+      if (loadingMessage) {
+        loadingMessage.querySelector("div").textContent =
+          "Sorry, I could not connect to the AI service. Please try again shortly.";
+      }
+    }
+  }
+
+  // CHAT FORM SUBMISSION
+  if (agentForm && agentInput) {
+    agentForm.addEventListener("submit", async event => {
       event.preventDefault();
 
-      const text = agentInput.value.trim();
-      if (!text) return;
+      const message = agentInput.value.trim();
 
-      appendMessage("user", text);
-      conversation.push({ role: "user", content: text });
+      if (!message) return;
+
+      addMessage(message, "user");
+
       agentInput.value = "";
+      agentInput.disabled = true;
 
-      const endpoint =
-        agentEndpoint.value.trim() ||
-        "https://api.openai.com/v1/chat/completions";
-      const model = agentModel.value.trim() || "gpt-4o-mini";
-      const apiKey = agentApiKey.value.trim();
+      const submitButton = agentForm.querySelector(
+        'button[type="submit"]'
+      );
 
-      if (!apiKey) {
-        appendMessage(
-          "assistant",
-          "Open the settings panel and add an API key for an OpenAI-compatible endpoint."
-        );
-        agentSettingsPanel.hidden = false;
-        agentApiKey.focus();
-        return;
-      }
+      if (submitButton) submitButton.disabled = true;
 
-      const pending = document.createElement("div");
-      pending.className =
-        "agent-message agent-message-assistant agent-message-pending";
-      pending.textContent = "Thinking...";
-      agentMessages.appendChild(pending);
-      agentMessages.scrollTop = agentMessages.scrollHeight;
+      await sendMessage(message);
 
-      try {
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + apiKey
-          },
-          body: JSON.stringify({
-            model: model,
-            messages: conversation,
-            temperature: 0.3
-          })
-        });
+      agentInput.disabled = false;
 
-        if (!response.ok) {
-          throw new Error("The AI service returned HTTP " + response.status + ".");
-        }
+      if (submitButton) submitButton.disabled = false;
 
-        const data = await response.json();
-        const reply =
-          data.choices &&
-          data.choices[0] &&
-          data.choices[0].message &&
-          data.choices[0].message.content;
-
-        pending.remove();
-        if (!reply) throw new Error("The AI service returned no response.");
-
-        appendMessage("assistant", reply);
-        conversation.push({ role: "assistant", content: reply });
-      } catch (error) {
-        pending.remove();
-        appendMessage(
-          "assistant",
-          "I could not connect to the AI service. " +
-          (error instanceof Error ? error.message : "Please try again.")
-        );
-      }
+      agentInput.focus();
     });
   }
 
   // CONTACT FORM
+  const contactForm = document.getElementById("contactForm");
+  const formStatus = document.getElementById("formStatus");
 
   if (contactForm) {
-    contactForm.addEventListener("submit", function (event) {
+    contactForm.addEventListener("submit", event => {
       event.preventDefault();
 
       const formData = new FormData(contactForm);
-      const name = String(formData.get("name") || "").trim();
-      const email = String(formData.get("email") || "").trim();
-      const service = String(formData.get("service") || "").trim();
-      const message = String(formData.get("message") || "").trim();
 
-      if (!name || !email || !service || !message) {
-        if (formStatus) {
-          formStatus.textContent =
-            "Please complete all fields before continuing.";
-        }
-        return;
-      }
+      const name = formData.get("name") || "";
+      const email = formData.get("email") || "";
+      const subject = formData.get("subject") || "Website enquiry";
+      const message = formData.get("message") || "";
 
-      const subject = encodeURIComponent(
-        "Moro Digital enquiry: " + service
-      );
-      const body = encodeURIComponent(
-        "Hello Moro Digital,\n\n" +
-        "Name: " + name + "\n" +
-        "Email: " + email + "\n" +
-        "Area of interest: " + service + "\n\n" +
-        "Message:\n" + message + "\n\n" +
-        "Sent from the Moro Digital website."
-      );
+      const emailBody =
+        `Name: ${name}\nEmail: ${email}\n\n${message}`;
+
+      const mailto =
+        `mailto:laiamsakiasmoro@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
 
       if (formStatus) {
-        formStatus.textContent = "Opening your email application...";
+        formStatus.textContent =
+          "Opening your email application...";
       }
 
-      window.location.href =
-        "mailto:laiamsakiasmoro@gmail.com?subject=" +
-        subject +
-        "&body=" +
-        body;
+      window.location.href = mailto;
     });
   }
 
