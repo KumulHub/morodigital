@@ -1316,3 +1316,37 @@ button, input, textarea, select {
   }
 
 }
+
+
+/* WordPress newsroom integration */
+.newsroom-section { background: #f4f7fa; }
+.newsroom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+  margin-top: 32px;
+}
+.newsroom-card {
+  background: #fff;
+  border: 1px solid #dce5ed;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(8, 22, 41, .05);
+}
+.newsroom-date {
+  display: block;
+  color: #8a6a2d;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.newsroom-card h3 { color: #102a43; margin: 0 0 12px; font-size: 1.15rem; }
+.newsroom-card p { color: #526477; line-height: 1.65; }
+.newsroom-card a { color: #8a6a2d; font-weight: 700; text-decoration: none; }
+.newsroom-action { margin-top: 28px; }
+.newsroom-status { color: #526477; grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .newsroom-card { padding: 20px; }
+}
