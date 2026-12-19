@@ -1,0 +1,56 @@
+name: Create WordPress draft
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "Draft post title"
+        required: true
+        type: string
+      content:
+        description: "Draft post body (plain text or HTML)"
+        required: true
+        type: string
+      excerpt:
+        description: "Optional short excerpt"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  create-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check WordPress connection secret
+        env:
+          WORDPRESS_COM_TOKEN: ${{ secrets.WORDPRESS_COM_TOKEN }}
+        run: |
+          if [ -z "$WORDPRESS_COM_TOKEN" ]; then
+            echo "::error::Missing WORDPRESS_COM_TOKEN. Add it in GitHub repository Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Create an unpublished WordPress draft
+        env:
+          WORDPRESS_COM_TOKEN: ${{ secrets.WORDPRESS_COM_TOKEN }}
+          POST_TITLE: ${{ inputs.title }}
+          POST_CONTENT: ${{ inputs.content }}
+          POST_EXCERPT: ${{ inputs.excerpt }}
+        run: |
+          set -euo pipefail
+          response=$(curl --fail --silent --show-error \
+            --request POST \
+            --header "Authorization: Bearer $WORDPRESS_COM_TOKEN" \
+            --data-urlencode "title=$POST_TITLE" \
+            --data-urlencode "content=$POST_CONTENT" \
+            --data-urlencode "excerpt=$POST_EXCERPT" \
+            --data-urlencode "status=draft" \
+            --data-urlencode "publicize=false" \
+            "https://public-api.wordpress.com/rest/v1/sites/kumulbusinesshubpng.wordpress.com/posts/new/")
+          echo "$response" | jq -r '"Created WordPress draft ID: \(.ID)\nStatus: \(.status)\nEdit in WordPress: \(.URL)"'
+          if [ "$(echo "$response" | jq -r '.status')" != "draft" ]; then
+            echo "::error::WordPress did not confirm draft status."
+            exit 1
+          fi
