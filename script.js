@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!agentPanel) return;
     agentPanel.hidden = !open;
     agentPanel.classList.toggle("active", open);
-    agentPanel.style.display = open ? "block" : "";
+    // The hidden attribute controls visibility; CSS restores the panel grid layout.
     if (agentLauncher) agentLauncher.setAttribute("aria-expanded", String(open));
     if (open && agentInput) agentInput.focus();
   }
