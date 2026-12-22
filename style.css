@@ -1350,3 +1350,82 @@ button, input, textarea, select {
 @media (max-width: 600px) {
   .newsroom-card { padding: 20px; }
 }
+
+
+/* PRENET-INSPIRED NAVIGATION POLISH — MORO DIGITAL */
+html { scroll-padding-top: 104px; }
+.header {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(8, 22, 41, .96);
+  transition: box-shadow .25s ease, background .25s ease;
+}
+.header.is-scrolled {
+  background: rgba(8, 22, 41, .985);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+}
+.nav-wrap { min-height: 78px; }
+.navigation { gap: clamp(14px, 2vw, 27px); }
+.navigation a {
+  position: relative;
+  padding: 10px 0;
+  white-space: nowrap;
+}
+.navigation a:not(.nav-button)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: 2px;
+  height: 2px;
+  background: var(--gold);
+  transition: right .22s ease;
+}
+.navigation a:not(.nav-button):hover::after,
+.navigation a[aria-current="page"]::after,
+.navigation a[aria-current="location"]::after { right: 0; }
+.navigation a[aria-current="page"],
+.navigation a[aria-current="location"] { color: var(--gold); }
+.navigation .nav-button {
+  padding: 11px 18px;
+  border: 1px solid var(--gold);
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.navigation .nav-button:hover {
+  background: var(--gold-light);
+  color: var(--navy);
+  transform: translateY(-1px);
+}
+.menu-toggle { border-radius: 8px; }
+.menu-toggle:focus-visible,
+.navigation a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 5px;
+}
+@media (max-width: 850px) {
+  .nav-wrap { min-height: 72px; }
+  .navigation {
+    top: 72px;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+    padding: 18px 5% 26px;
+    gap: 8px;
+    box-shadow: 0 18px 28px rgba(0,0,0,.22);
+  }
+  .navigation a {
+    width: 100%;
+    padding: 12px 4px;
+    font-size: 14px;
+  }
+  .navigation a:not(.nav-button)::after { bottom: 5px; right: 100%; }
+  .navigation a[aria-current="page"]::after,
+  .navigation a[aria-current="location"]::after { right: 75%; }
+  .navigation .nav-button {
+    width: fit-content;
+    margin-top: 8px;
+    padding: 11px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header, .navigation a, .navigation a::after { transition: none !important; }
+}
