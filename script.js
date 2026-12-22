@@ -8,22 +8,65 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const API_URL = "https://morodigital-api.laiamsakiasmoro.workers.dev/chat";
 
-  // Navigation
+  // Responsive navigation and active-section tracking
+  const header = document.querySelector(".header");
   const menuToggle = document.getElementById("menuToggle");
   const navigation = document.getElementById("navigation");
+  const navLinks = navigation ? Array.from(navigation.querySelectorAll('a[href^="#"]')) : [];
+
+  function closeNavigation() {
+    if (!menuToggle || !navigation) return;
+    navigation.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+  }
 
   if (menuToggle && navigation) {
     menuToggle.addEventListener("click", () => {
       const isOpen = navigation.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
     });
 
-    navigation.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navigation.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
+    navLinks.forEach(link => link.addEventListener("click", closeNavigation));
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeNavigation();
     });
+
+    document.addEventListener("click", event => {
+      if (!navigation.contains(event.target) && !menuToggle.contains(event.target)) {
+        closeNavigation();
+      }
+    });
+  }
+
+  // Keep the current section highlighted as visitors scroll.
+  const trackedSections = navLinks
+    .map(link => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if ("IntersectionObserver" in window && trackedSections.length) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          const active = link.getAttribute("href") === "#" + entry.target.id;
+          if (active) link.setAttribute("aria-current", "location");
+          else if (link.getAttribute("aria-current") === "location" || link.getAttribute("aria-current") === "page") {
+            link.removeAttribute("aria-current");
+          }
+        });
+      });
+    }, { rootMargin: "-22% 0px -65% 0px", threshold: 0 });
+
+    trackedSections.forEach(section => sectionObserver.observe(section));
+  }
+
+  if (header) {
+    const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
   }
 
   // Current year
