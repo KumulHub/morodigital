@@ -14,13 +14,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (menuToggle && navigation) {
     menuToggle.addEventListener("click", () => {
-      const isOpen = navigation.classList.toggle("active");
+      const isOpen = navigation.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
     navigation.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
-        navigation.classList.remove("active");
+        navigation.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
@@ -188,6 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Public WordPress newsroom feed (read-only; no credentials in the browser)
   const newsroomFeed = document.getElementById("newsroomFeed");
   if (newsroomFeed) {
+    newsroomFeed.setAttribute("aria-busy", "true");
     const newsroomApi = "https://public-api.wordpress.com/rest/v1.1/sites/kumulbusinesshubpng.wordpress.com/posts/?number=3&status=publish";
     fetch(newsroomApi, { headers: { "Accept": "application/json" } })
       .then(response => {
@@ -197,6 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .then(data => {
         const posts = Array.isArray(data.posts) ? data.posts : [];
         newsroomFeed.replaceChildren();
+        newsroomFeed.setAttribute("aria-busy", "false");
         if (!posts.length) {
           const empty = document.createElement("p");
           empty.className = "newsroom-status";
@@ -227,6 +229,7 @@ document.addEventListener("DOMContentLoaded", () => {
       .catch(error => {
         console.warn("Moro Digital newsroom feed:", error);
         newsroomFeed.replaceChildren();
+        newsroomFeed.setAttribute("aria-busy", "false");
         const message = document.createElement("p");
         message.className = "newsroom-status";
         message.textContent = "The live feed is temporarily unavailable. You can still visit the WordPress newsroom.";
