@@ -32,4 +32,4 @@ jobs:
 
           grep -q "name: moro-digital" .github/agents/moro-digital.agent.md
           grep -q "WEBSITE AI ASSISTANT" style.css
-          grep -q "agentWidget" script.js
+          grep -q "agentLauncher" script.js
