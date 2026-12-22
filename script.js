@@ -232,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const newsroomFeed = document.getElementById("newsroomFeed");
   if (newsroomFeed) {
     newsroomFeed.setAttribute("aria-busy", "true");
-    const newsroomApi = "https://public-api.wordpress.com/rest/v1.1/sites/kumulbusinesshubpng.wordpress.com/posts/?number=3&status=publish";
+    const newsroomApi = "https://public-api.wordpress.com/rest/v1.1/sites/morodigitalconsultancy.wordpress.com/posts/?number=3&status=publish";
     fetch(newsroomApi, { headers: { "Accept": "application/json" } })
       .then(response => {
         if (!response.ok) throw new Error("Newsroom feed unavailable");
@@ -261,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const parsedExcerpt = new DOMParser().parseFromString(post.excerpt || "", "text/html");
           excerpt.textContent = (parsedExcerpt.body.textContent || "Read the full story.").trim();
           const link = document.createElement("a");
-          link.href = post.URL || "https://kumulbusinesshubpng.wordpress.com/news-updates/";
+          link.href = post.URL || "https://morodigitalconsultancy.wordpress.com/news-updates/";
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           link.textContent = "Read story ↗";
