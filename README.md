@@ -1,12 +1,23 @@
-# Moro Digital
+# Moro Digital Consultancy
 
 **Technology • Data • Innovation**
 
-Moro Digital is an independent Papua New Guinea technology business focused on practical IT support, data management, networking, cybersecurity, artificial intelligence and digital infrastructure.
-
-The website presents the company's services, explains its approach to responsible technology, and provides a simple way for businesses and organisations to request support or submit an enquiry.
-
 **Connect • Innovate • Grow**
+
+Moro Digital is an independent digital consultancy based in Papua New Guinea, providing practical digital, technology, data and media support. The consultancy aims to make useful technology more accessible, help organisations improve their digital capabilities, and support responsible innovation.
+
+## Founder and Professional Profile
+
+**Sakias Moro**  
+Digital Creator • Digital Consultant • Freedom Advocate
+
+Advocating for freedom, empowering communities through information, and promoting transparency and accountability.
+
+Sakias Moro is a Papua New Guinea-based digital creator and consultant with interests in technology, data, digital communications and community empowerment. His work is guided by truth, fairness, independent thinking and the public interest.
+
+## About Moro Digital
+
+Moro Digital provides online consultancy and support services for individuals, small businesses, organisations and communities in Papua New Guinea. Its focus is on practical solutions that can be delivered responsibly and scaled as resources allow.
 
 ## Business Objectives
 
@@ -17,15 +28,17 @@ The website presents the company's services, explains its approach to responsibl
 - Explore AI, automation and other emerging technologies for real business productivity.
 - Contribute to Papua New Guinea's broader digital development and technology capabilities.
 
-## Capabilities
+## Services and Capabilities
 
+- **Digital Consultancy:** Practical guidance for organisations adopting and improving digital tools, workflows and online services.
+- **SME Support:** Administrative guidance and application assistance for business setup, including support with IPA registration processes, TIN application preparation and professional business profiles. Government approvals and certificates are issued only by the relevant authorities and are not guaranteed.
 - **IT Support and Maintenance:** Computer troubleshooting, hardware maintenance, software installation, upgrades and technical support.
 - **Networking Solutions:** Network installation assistance, Wi-Fi configuration, connectivity troubleshooting and network maintenance.
 - **Data Management:** Data collection, entry, validation, organisation, processing and digital record management.
 - **Cybersecurity:** Basic security assessments, endpoint protection, account security, backup planning and security awareness.
 - **AI and Automation:** AI assistants, intelligent agents, workflow automation and business productivity solutions.
 - **Cloud Infrastructure Support:** Cloud readiness, storage management, backup planning and infrastructure consultancy.
-- **Technology Consultancy:** Guidance for organisations adopting and improving practical digital capabilities.
+- **Online Marketing and Media Services:** Digital communications, online marketing support and marketing performance analysis.
 
 ## Website Features
 
@@ -93,6 +106,7 @@ The assistant settings are stored only for the current browser tab with `session
 - **Phone / WhatsApp:** [+675 78336234](https://wa.me/67578336234)
 - **Email:** [laiamsakiasmoro@gmail.com](mailto:laiamsakiasmoro@gmail.com)
 - **GitHub:** [KumulHub](https://github.com/KumulHub)
+- **WordPress:** [morodigitalconsultancy.wordpress.com](https://morodigitalconsultancy.wordpress.com)
 
 ## Contributing
 
@@ -104,11 +118,6 @@ Contributions that improve the website's accuracy, accessibility or maintainabil
 4. Commit the changes.
 5. Submit a pull request.
 
-## Founder
-
-**Sakias Moro**
-Founder, Moro Digital
-
 ---
 
-© Moro Digital. Technology, data and innovation for Papua New Guinea.
+© Moro Digital Consultancy. Technology, data and innovation for Papua New Guinea.
