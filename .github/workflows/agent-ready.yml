@@ -2,11 +2,21 @@ name: Agent readiness
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/agents/**"
+      - ".github/copilot-instructions.md"
+      - ".github/workflows/**"
+      - "index.html"
+      - "style.css"
+      - "script.js"
   pull_request:
     branches: [main]
     paths:
       - ".github/agents/**"
       - ".github/copilot-instructions.md"
+      - ".github/workflows/**"
       - "index.html"
       - "style.css"
       - "script.js"
@@ -21,9 +31,15 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Validate required agent files
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate required files and syntax
         shell: bash
         run: |
+          set -euo pipefail
           test -s .github/copilot-instructions.md
           test -s .github/agents/moro-digital.agent.md
           test -s index.html
@@ -33,3 +49,27 @@ jobs:
           grep -q "name: moro-digital" .github/agents/moro-digital.agent.md
           grep -q "WEBSITE AI ASSISTANT" style.css
           grep -q "agentLauncher" script.js
+
+          node --check script.js
+
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          js = pathlib.Path("script.js").read_text(encoding="utf-8")
+          ids = set(re.findall(r'\bid="([^"]+)"', html))
+
+          # Verify internal anchor links resolve to existing IDs.
+          missing_anchors = sorted({a for a in re.findall(r'href="#([^"]+)"', html) if a not in ids})
+          if missing_anchors:
+              sys.exit(f"Broken internal anchors: {missing_anchors}")
+
+          # Verify core interactive IDs exist in both HTML and JS.
+          required_ids = ["menuToggle", "navigation", "agentLauncher", "agentPanel", "agentClose", "agentForm", "agentInput", "agentMessages", "newsroomFeed", "contactForm"]
+          missing_html = [i for i in required_ids if i not in ids]
+          missing_js = [i for i in required_ids if i not in js]
+          if missing_html or missing_js:
+              sys.exit(f"Missing IDs - HTML: {missing_html}, JS: {missing_js}")
+
+          print("HTML/JS cross-checks passed.")
+          PY

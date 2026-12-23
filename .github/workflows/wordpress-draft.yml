@@ -48,9 +48,10 @@ jobs:
             --data-urlencode "excerpt=$POST_EXCERPT" \
             --data-urlencode "status=draft" \
             --data-urlencode "publicize=false" \
-            "https://public-api.wordpress.com/rest/v1/sites/morodigitalconsultancy.wordpress.com/posts/new/")
-          echo "$response" | jq -r '"Created WordPress draft ID: \(.ID)\nStatus: \(.status)\nEdit in WordPress: \(.URL)"'
-          if [ "$(echo "$response" | jq -r '.status')" != "draft" ]; then
+            "https://public-api.wordpress.com/rest/v1.1/sites/morodigitalconsultancy.wordpress.com/posts/new/")
+          status=$(echo "$response" | jq -r '.status // empty')
+          if [ "$status" != "draft" ]; then
             echo "::error::WordPress did not confirm draft status."
             exit 1
           fi
+          echo "$response" | jq -r '"Created WordPress draft ID: \(.ID)\nStatus: \(.status)\nPreview URL: \(.URL)"'

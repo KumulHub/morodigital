@@ -111,8 +111,18 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (agentClose) {
-    agentClose.addEventListener("click", () => setAssistantOpen(false));
+    agentClose.addEventListener("click", () => {
+      setAssistantOpen(false);
+      if (agentLauncher) agentLauncher.focus();
+    });
   }
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && agentPanel && !agentPanel.hidden) {
+      setAssistantOpen(false);
+      if (agentLauncher) agentLauncher.focus();
+    }
+  });
 
   const conversation = [];
 
@@ -133,19 +143,33 @@ document.addEventListener("DOMContentLoaded", () => {
     return "";
   }
 
+  function safeHttpUrl(url, fallback) {
+    try {
+      const parsed = new URL(url);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.href;
+    } catch {
+      // Fall back to the trusted newsroom URL below.
+    }
+    return fallback;
+  }
+
   async function sendMessage(message, loadingElement) {
-    conversation.push({ role: "user", content: message });
+    const requestMessages = conversation.concat({ role: "user", content: message }).slice(-12);
 
     const requestBody = {
       message: message,
       prompt: message,
-      messages: conversation.slice(-12)
+      messages: requestMessages
     };
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
 
     try {
       const response = await fetch(API_URL, {
         method: "POST",
         mode: "cors",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
@@ -178,6 +202,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
       }
 
+      conversation.push({ role: "user", content: message });
       conversation.push({ role: "assistant", content: reply });
 
       if (loadingElement) {
@@ -189,7 +214,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       let explanation = error && error.message ? error.message : "Unknown connection error.";
 
-      if (error instanceof TypeError) {
+      if (error && error.name === "AbortError") {
+        explanation = "The AI server took too long to respond. Please try again.";
+      } else if (error instanceof TypeError) {
         explanation =
           "The browser could not reach the AI server. Check the Cloudflare Worker URL and its CORS settings.";
       }
@@ -202,6 +229,8 @@ document.addEventListener("DOMContentLoaded", () => {
             " Please contact Moro Digital if this continues.";
         }
       }
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
 
@@ -231,9 +260,16 @@ document.addEventListener("DOMContentLoaded", () => {
   // Public WordPress newsroom feed (read-only; no credentials in the browser)
   const newsroomFeed = document.getElementById("newsroomFeed");
   if (newsroomFeed) {
-    newsroomFeed.setAttribute("aria-busy", "true");
+    const newsroomFallbackUrl = "https://morodigitalconsultancy.wordpress.com/news-updates/";
     const newsroomApi = "https://public-api.wordpress.com/rest/v1.1/sites/morodigitalconsultancy.wordpress.com/posts/?number=3&status=publish";
-    fetch(newsroomApi, { headers: { "Accept": "application/json" } })
+    const feedController = new AbortController();
+    const feedTimeoutId = setTimeout(() => feedController.abort(), 10000);
+
+    newsroomFeed.setAttribute("aria-busy", "true");
+    fetch(newsroomApi, {
+      headers: { "Accept": "application/json" },
+      signal: feedController.signal
+    })
       .then(response => {
         if (!response.ok) throw new Error("Newsroom feed unavailable");
         return response.json();
@@ -261,7 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
           const parsedExcerpt = new DOMParser().parseFromString(post.excerpt || "", "text/html");
           excerpt.textContent = (parsedExcerpt.body.textContent || "Read the full story.").trim();
           const link = document.createElement("a");
-          link.href = post.URL || "https://morodigitalconsultancy.wordpress.com/news-updates/";
+          link.href = safeHttpUrl(post.URL, newsroomFallbackUrl);
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           link.textContent = "Read story ↗";
@@ -277,7 +313,8 @@ document.addEventListener("DOMContentLoaded", () => {
         message.className = "newsroom-status";
         message.textContent = "The live feed is temporarily unavailable. You can still visit the WordPress newsroom.";
         newsroomFeed.appendChild(message);
-      });
+      })
+      .finally(() => clearTimeout(feedTimeoutId));
   }
 
   // Contact form: prepare an email

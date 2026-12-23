@@ -42,23 +42,30 @@ Moro Digital provides online consultancy and support services for individuals, s
 
 ## Website Features
 
-- Responsive, mobile-friendly plain HTML and CSS design
+- Responsive, mobile-friendly HTML, CSS and vanilla JavaScript design
 - Accessible navigation and semantic page structure
-- Clear service and capability sections
+- Clear service, SME support and capability sections
+- Live read-only WordPress newsroom feed
 - Data workflow and responsible technology information
 - Enquiry form that opens the visitor's email application
-- Optional OpenAI-compatible AI assistant with browser-tab settings
+- Integrated Moro Digital AI assistant backed by a Cloudflare Worker
 - WhatsApp contact link and back-to-top navigation
 
 ## Project Structure
 
 ```text
 .
-├── index.html        # Main website content and page structure
-├── style.css         # Visual system, layout and responsive styles
-├── script.js         # Navigation, enquiry form and AI assistant behaviour
-├── logo.png          # Moro Digital logo
-└── README.md         # Project and business overview
+├── .github/
+│   ├── agents/moro-digital.agent.md     # Repository implementation agent instructions
+│   ├── copilot-instructions.md          # Shared coding and accessibility guidelines
+│   └── workflows/
+│       ├── agent-ready.yml              # CI validation checks
+│       └── wordpress-draft.yml          # Manual approval-safe WordPress draft workflow
+├── index.html                           # Main website content and page structure
+├── style.css                            # Visual system, layout and responsive styles
+├── script.js                            # Navigation, newsroom feed, enquiry form and AI assistant
+├── logo.png                             # Moro Digital logo
+└── README.md                            # Project and business overview
 ```
 
 ## Technology
@@ -69,6 +76,8 @@ This project uses:
 - CSS3
 - Vanilla JavaScript
 - Google Fonts
+- Cloudflare Worker (AI assistant backend)
+- WordPress.com REST API (public newsroom feed and optional draft workflow)
 - Git and GitHub Pages
 
 No framework or build step is currently required.
@@ -90,15 +99,11 @@ python3 -m http.server 8000
 
 Then visit `http://localhost:8000`.
 
-## AI Assistant Configuration
+## AI Assistant & WordPress Integration
 
-The optional website assistant uses an OpenAI-compatible chat completions endpoint.
-
-1. Open the AI assistant panel on the website.
-2. Select the settings control.
-3. Enter the API endpoint, model name and API key.
-
-The assistant settings are stored only for the current browser tab with `sessionStorage`. API keys should not be committed to the repository or added to source files.
+- **AI Assistant:** Requests from the website widget are sent directly to the Moro Digital Cloudflare Worker endpoint (`API_URL` in `script.js`). No API keys are stored in the browser or committed to this repository.
+- **Newsroom Feed:** Published stories are fetched client-side from the public read-only WordPress.com REST API v1.1 for `morodigitalconsultancy.wordpress.com`.
+- **WordPress Draft Workflow:** `.github/workflows/wordpress-draft.yml` can be run manually (`workflow_dispatch`) to create unpublished drafts. It requires a `WORDPRESS_COM_TOKEN` secret configured in **Settings → Secrets and variables → Actions**.
 
 ## Contact
 
